@@ -1,0 +1,1653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Radiant Beauty — Elissa Riley</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500&family=Great+Vibes&display=swap" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+/* ============================================================
+   CSS VARIABLES — RADIANT BEAUTY PALETTE
+   ============================================================ */
+:root {
+  --cream:        #FBF6EE;
+  --cream-dark:   #F1E5D0;
+  --cream-warm:   #EAD9C0;
+  --sage:         #8B9E82;
+  --sage-light:   #B5C9AD;
+  --sage-dark:    #5C7856;
+  --butter:       #EDD17A;
+  --butter-light: #FBF0C4;
+  --warm-brown:   #8C5B38;
+  --dark-brown:   #3A2210;
+  --amber:        #C4863A;
+  --amber-light:  #F2D4A8;
+  --text:         #3A2210;
+  --text-muted:   #7A6248;
+  --white:        #FFFDF9;
+  --shadow:       rgba(58,34,16,0.09);
+  --shadow-md:    rgba(58,34,16,0.17);
+  --radius:       14px;
+  --radius-sm:    8px;
+  --border:       #DECCB4;
+}
+
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Jost', sans-serif;
+  font-weight: 300;
+  background-color: var(--cream);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect width='4' height='4' fill='%23FBF6EE'/%3E%3Crect x='0' y='0' width='1' height='1' fill='%23E8D8C0' opacity='0.22'/%3E%3Crect x='2' y='2' width='1' height='1' fill='%23E8D8C0' opacity='0.22'/%3E%3C/svg%3E");
+  color: var(--text);
+  min-height: 100vh;
+  font-size: 15px;
+  line-height: 1.7;
+}
+h1,h2,h3,h4,h5 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 500;
+  line-height: 1.25;
+}
+a { color: inherit; text-decoration: none; }
+button { cursor: pointer; border: none; background: none; font-family: inherit; }
+input, textarea, select {
+  font-family: 'Jost', sans-serif;
+  font-size: 14px;
+  font-weight: 300;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  background: var(--white);
+  color: var(--text);
+  width: 100%;
+  transition: border-color .2s, box-shadow .2s;
+  outline: none;
+}
+input:focus, textarea:focus, select:focus {
+  border-color: var(--sage);
+  box-shadow: 0 0 0 3px rgba(138,158,133,.15);
+}
+textarea { resize: vertical; min-height: 80px; }
+label { font-size: 12px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted); display: block; margin-bottom: 5px; }
+
+/* ============================================================
+   UTILITY
+   ============================================================ */
+.hidden { display: none !important; }
+.btn {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 10px 22px; border-radius: 50px;
+  font-family: 'Jost', sans-serif; font-size: 13px; font-weight: 500;
+  letter-spacing: .05em; transition: all .2s;
+  cursor: pointer; border: none;
+}
+.btn-primary { background: linear-gradient(135deg, var(--warm-brown), var(--amber)); color: var(--white); box-shadow: 0 2px 8px rgba(140,91,56,.28); }
+.btn-primary:hover { opacity: .92; transform: translateY(-1px); box-shadow: 0 4px 14px rgba(140,91,56,.36); }
+.btn-secondary { background: var(--cream-dark); color: var(--text); border: 1px solid var(--border); }
+.btn-secondary:hover { background: var(--border); }
+.btn-danger { background: #e8685a; color: var(--white); }
+.btn-danger:hover { background: #c9503f; }
+.btn-outline { background: transparent; color: var(--sage-dark); border: 1px solid var(--sage); }
+.btn-outline:hover { background: var(--sage); color: var(--white); }
+.btn-sm { padding: 6px 14px; font-size: 12px; }
+.card {
+  background: var(--white);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: 0 2px 8px var(--shadow);
+}
+.tag {
+  display: inline-block; padding: 3px 10px;
+  border-radius: 50px; font-size: 11px; font-weight: 500;
+  letter-spacing: .05em;
+}
+.tag-hair { background: var(--amber-light); color: var(--warm-brown); }
+.tag-skin { background: #E8F4EC; color: var(--sage-dark); }
+.tag-body { background: #FDE8E8; color: #a94444; }
+.tag-make { background: #EEE8F4; color: #7a44a9; }
+.tag-supp { background: #E8EFF8; color: #445ea9; }
+.toast {
+  position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%) translateY(80px);
+  background: var(--dark-brown); color: var(--white);
+  padding: 12px 24px; border-radius: 50px;
+  font-size: 13px; font-weight: 500; letter-spacing: .03em;
+  z-index: 9999; transition: transform .3s ease;
+  pointer-events: none;
+}
+.toast.show { transform: translateX(-50%) translateY(0); }
+
+/* ============================================================
+   LOGIN OVERLAY
+   ============================================================ */
+#loginOverlay {
+  position: fixed; inset: 0;
+  background: radial-gradient(ellipse at 60% 30%, #F5E4C4 0%, #FBF6EE 60%);
+  z-index: 1000;
+  display: flex; align-items: center; justify-content: center;
+  padding: 24px;
+}
+.login-box {
+  width: 100%; max-width: 400px;
+  text-align: center;
+}
+.login-logo {
+  font-family: 'Great Vibes', cursive;
+  font-size: 58px; color: var(--warm-brown);
+  margin-bottom: 0; line-height: 1;
+  text-shadow: 0 2px 12px rgba(140,91,56,.13);
+}
+.login-tagline {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 12px; letter-spacing: .22em; text-transform: uppercase;
+  color: var(--text-muted); margin-bottom: 32px;
+  opacity: .75;
+}
+.login-card {
+  background: var(--white);
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  box-shadow: 0 6px 32px rgba(58,34,16,.13), 0 1px 0 rgba(255,255,255,.9) inset;
+  padding: 36px 32px;
+}
+.login-card h2 {
+  font-size: 24px; margin-bottom: 4px; color: var(--dark-brown);
+}
+.login-card p {
+  font-size: 13px; color: var(--text-muted); margin-bottom: 24px; line-height: 1.6;
+}
+.login-field { margin-bottom: 16px; text-align: left; }
+.login-btn {
+  width: 100%; margin-top: 8px;
+  background: linear-gradient(135deg, var(--warm-brown) 0%, var(--amber) 100%);
+  color: var(--white);
+  border: none; border-radius: 50px; padding: 14px;
+  font-family: 'Jost', sans-serif; font-size: 14px; font-weight: 500;
+  letter-spacing: .06em; cursor: pointer;
+  transition: opacity .2s, box-shadow .2s, transform .15s;
+  box-shadow: 0 3px 14px rgba(140,91,56,.32);
+}
+.login-btn:hover { opacity: .92; transform: translateY(-1px); box-shadow: 0 6px 20px rgba(140,91,56,.38); }
+.login-error { color: #b83232; font-size: 13px; margin-top: 10px; }
+.login-sent { text-align: center; padding: 8px 0; }
+.login-sent .sent-icon { font-size: 44px; margin-bottom: 14px; display: block; }
+.login-sent h3 { font-size: 22px; margin-bottom: 8px; color: var(--dark-brown); }
+.login-sent p { font-size: 13px; color: var(--text-muted); line-height: 1.7; }
+.login-resend { background: none; border: none; color: var(--sage-dark); font-size: 13px; font-weight: 500; cursor: pointer; margin-top: 16px; text-decoration: underline; }
+.login-resend:hover { opacity: .75; }
+/* Decorative sprig above login logo */
+.login-sprig { font-size: 22px; display: block; margin-bottom: 6px; opacity: .7; }
+
+/* ============================================================
+   APP SHELL
+   ============================================================ */
+#app { display: flex; flex-direction: column; min-height: 100vh; }
+
+/* TOP NAV */
+.top-nav {
+  background: linear-gradient(to right, var(--white), #FFFDF9);
+  border-bottom: 1px solid var(--border);
+  padding: 0 24px;
+  height: 62px;
+  display: flex; align-items: center; justify-content: space-between;
+  position: sticky; top: 0; z-index: 100;
+  box-shadow: 0 1px 12px rgba(58,34,16,.07);
+}
+.nav-brand {
+  display: flex; align-items: baseline; gap: 8px;
+}
+.nav-brand-script {
+  font-family: 'Great Vibes', cursive;
+  font-size: 28px; color: var(--warm-brown); line-height: 1;
+}
+.nav-brand-sub {
+  font-family: 'Great Vibes', cursive;
+  font-size: 22px; color: var(--text-muted); line-height: 1;
+}
+.nav-actions { display: flex; align-items: center; gap: 10px; }
+.nav-user {
+  font-size: 12px; color: var(--text-muted); font-weight: 400;
+}
+.nav-btn {
+  padding: 7px 16px; border-radius: 50px;
+  font-size: 12px; font-weight: 500; letter-spacing: .04em;
+  transition: all .2s; cursor: pointer;
+}
+.nav-btn-primary { background: linear-gradient(135deg, var(--warm-brown), var(--amber)); color: var(--white); border: none; box-shadow: 0 2px 8px rgba(140,91,56,.28); }
+.nav-btn-primary:hover { opacity: .9; box-shadow: 0 3px 12px rgba(140,91,56,.36); }
+.nav-btn-ghost { background: none; color: var(--text-muted); border: 1px solid var(--border); }
+.nav-btn-ghost:hover { background: var(--cream-dark); color: var(--text); }
+
+/* MAIN CONTENT */
+.main-content {
+  flex: 1; padding: 32px 24px;
+  max-width: 900px; margin: 0 auto; width: 100%;
+}
+
+/* ============================================================
+   DASHBOARD
+   ============================================================ */
+.dash-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 28px; flex-wrap: wrap; gap: 12px;
+}
+.dash-header h1 { font-size: 30px; }
+.dash-header p { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
+.search-bar {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: 50px; padding: 8px 16px;
+  margin-bottom: 24px; box-shadow: 0 1px 4px var(--shadow);
+}
+.search-bar input {
+  border: none; padding: 0; background: none;
+  font-size: 14px; box-shadow: none; flex: 1;
+}
+.search-bar input:focus { box-shadow: none; }
+.search-icon { color: var(--text-muted); font-size: 16px; flex-shrink: 0; }
+.customer-grid {
+  display: grid; grid-template-columns: 1fr;
+  gap: 12px;
+}
+@media(min-width:600px) { .customer-grid { grid-template-columns: 1fr 1fr; } }
+.customer-card {
+  background: linear-gradient(160deg, var(--white) 0%, var(--cream) 100%);
+  border-radius: var(--radius);
+  border: 1px solid var(--border); padding: 18px 20px;
+  box-shadow: 0 1px 8px rgba(58,34,16,.08);
+  transition: box-shadow .2s, transform .2s;
+  cursor: pointer;
+}
+.customer-card:hover { box-shadow: 0 5px 20px rgba(58,34,16,.14); transform: translateY(-2px); }
+.cc-name { font-family: 'Cormorant Garamond', serif; font-size: 20px; margin-bottom: 6px; }
+.cc-meta { font-size: 12px; color: var(--text-muted); margin-bottom: 10px; }
+.cc-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 12px; }
+.cc-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.empty-state {
+  text-align: center; padding: 60px 20px; color: var(--text-muted);
+}
+.empty-state .big-emoji { font-size: 48px; margin-bottom: 16px; }
+.empty-state h3 { font-size: 22px; color: var(--text); margin-bottom: 8px; }
+.empty-state p { font-size: 14px; margin-bottom: 24px; }
+
+/* ============================================================
+   CARD BUILDER
+   ============================================================ */
+.builder-wrap { max-width: 680px; }
+.builder-wrap h1 { font-size: 30px; margin-bottom: 4px; }
+.builder-wrap > p { font-size: 14px; color: var(--text-muted); margin-bottom: 28px; }
+.form-section {
+  background: linear-gradient(145deg, var(--white), var(--cream));
+  border-radius: var(--radius);
+  border: 1px solid var(--border); padding: 24px;
+  margin-bottom: 16px; box-shadow: 0 1px 8px rgba(58,34,16,.07);
+}
+.form-section h3 {
+  font-size: 16px; margin-bottom: 16px;
+  padding-bottom: 10px; border-bottom: 1px solid var(--cream-dark);
+}
+.form-row { margin-bottom: 16px; }
+.form-row:last-child { margin-bottom: 0; }
+.product-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+.product-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--butter-light); border: 1px solid var(--butter);
+  border-radius: 50px; padding: 5px 12px;
+  font-size: 12px; font-weight: 500; color: var(--dark-brown);
+}
+.product-chip .chip-remove {
+  cursor: pointer; color: var(--warm-brown); font-size: 14px;
+  line-height: 1; background: none; border: none; padding: 0;
+}
+.product-chip .chip-remove:hover { color: #c0392b; }
+.shortcode-hints { font-size: 12px; color: var(--text-muted); margin-top: 8px; }
+.shortcode-hints strong { color: var(--text); }
+.unrecognized-list { font-size: 12px; color: #c0392b; margin-top: 6px; }
+.builder-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+
+/* ============================================================
+   CUSTOMER CARD (PUBLIC VIEW)
+   ============================================================ */
+.card-view { max-width: 680px; margin: 0 auto; padding: 24px 16px 60px; }
+
+/* Hero — photo-first cottagecore design */
+.card-hero {
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-bottom: 24px;
+  box-shadow: 0 3px 20px rgba(58,34,16,.14);
+  position: relative;
+}
+/* Photo section */
+.card-hero-img-wrap {
+  position: relative;
+  width: 100%;
+  height: 260px;
+  overflow: hidden;
+}
+.card-hero-img-wrap img {
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: center 20%;
+  display: block;
+}
+/* Warm amber tint overlay on photo */
+.card-hero-img-wrap::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(196,134,58,.08) 0%,
+    rgba(58,34,16,.38) 100%
+  );
+  pointer-events: none;
+}
+/* Logo pill on top of photo */
+.card-hero-badge {
+  position: absolute; top: 18px; left: 50%; transform: translateX(-50%);
+  background: rgba(255,253,249,.88);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(222,204,180,.7);
+  border-radius: 50px;
+  padding: 5px 20px;
+  white-space: nowrap;
+  z-index: 2;
+}
+.card-hero-badge-script {
+  font-family: 'Great Vibes', cursive;
+  font-size: 24px; color: var(--warm-brown); line-height: 1;
+}
+/* Text area below photo */
+.card-hero-text {
+  background: linear-gradient(135deg, var(--dark-brown) 0%, #5C3218 100%);
+  padding: 26px 28px 28px;
+  text-align: center;
+  position: relative;
+}
+.card-hero-text::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6'%3E%3Ccircle cx='1' cy='1' r='.6' fill='%23ffffff' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+.card-hero-subtitle {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 10px; letter-spacing: .24em; text-transform: uppercase;
+  color: var(--butter); margin-bottom: 10px;
+  opacity: .8; position: relative;
+}
+.card-hero-greeting {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 26px; font-weight: 400; color: var(--white);
+  line-height: 1.35; position: relative;
+}
+.card-hero-greeting span { color: var(--butter); font-style: italic; }
+.card-hero-msg {
+  font-size: 13px; color: rgba(255,253,249,.78);
+  margin-top: 10px; max-width: 480px; margin-left: auto; margin-right: auto;
+  position: relative; line-height: 1.7;
+}
+/* Decorative divider */
+.card-hero-divider {
+  display: flex; align-items: center; gap: 8px;
+  margin: 0 auto 12px; max-width: 200px;
+  position: relative;
+}
+.card-hero-divider::before,
+.card-hero-divider::after {
+  content: ''; flex: 1; height: 1px; background: rgba(237,209,122,.35);
+}
+.card-hero-divider span { font-size: 11px; color: var(--butter); opacity: .7; }
+
+/* Shake Banner */
+.shake-banner {
+  background: linear-gradient(to right, var(--butter-light), #FDF7E4);
+  border-radius: var(--radius);
+  padding: 16px 24px; margin-bottom: 24px;
+  display: flex; align-items: center; gap: 14px;
+  border: 1px solid rgba(237,209,122,.55);
+  box-shadow: 0 2px 10px rgba(196,134,58,.14);
+}
+.shake-banner .shake-icon { font-size: 28px; flex-shrink: 0; }
+.shake-banner-text { font-size: 13.5px; color: var(--dark-brown); line-height: 1.55; }
+.shake-banner-text strong { font-weight: 600; }
+
+/* Products section */
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px; color: var(--dark-brown);
+  margin-bottom: 14px;
+  display: flex; align-items: center; gap: 10px;
+}
+.section-title::after {
+  content: ''; flex: 1; height: 1px;
+  background: linear-gradient(to right, var(--border), transparent);
+}
+.products-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 28px; }
+@media(min-width:520px) { .products-grid { grid-template-columns: 1fr 1fr; } }
+.product-tile {
+  background: linear-gradient(145deg, var(--white) 0%, var(--cream) 100%);
+  border-radius: var(--radius);
+  border: 1px solid var(--border); padding: 16px 18px;
+  box-shadow: 0 1px 8px rgba(58,34,16,.07);
+  transition: box-shadow .2s, transform .15s;
+}
+.product-tile:hover { box-shadow: 0 4px 16px rgba(58,34,16,.12); transform: translateY(-1px); }
+.pt-emoji { font-size: 24px; margin-bottom: 8px; }
+.pt-role {
+  font-size: 10px; font-weight: 500; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--text-muted); margin-bottom: 3px;
+}
+.pt-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 17px; color: var(--dark-brown); margin-bottom: 6px; line-height: 1.2;
+}
+.pt-desc { font-size: 12.5px; color: var(--text-muted); line-height: 1.6; }
+
+/* Routine */
+.routine-wrap { margin-bottom: 28px; }
+.accordion-item {
+  background: var(--white); border-radius: var(--radius-sm);
+  border: 1px solid var(--border); margin-bottom: 8px;
+  overflow: hidden; box-shadow: 0 1px 4px var(--shadow);
+}
+.accordion-header {
+  display: flex; align-items: center; gap: 12px;
+  padding: 14px 18px; cursor: pointer;
+  transition: background .15s;
+  user-select: none;
+}
+.accordion-header:hover { background: var(--cream); }
+.accordion-step-num {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--warm-brown), var(--amber));
+  color: var(--white);
+  font-size: 12px; font-weight: 600;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 2px 6px rgba(140,91,56,.28);
+}
+.accordion-step-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 16px; flex: 1;
+}
+.accordion-chevron {
+  color: var(--text-muted); font-size: 18px; transition: transform .25s;
+  flex-shrink: 0;
+}
+.accordion-item.open .accordion-chevron { transform: rotate(180deg); }
+.accordion-body {
+  max-height: 0; overflow: hidden;
+  transition: max-height .3s ease, padding .3s ease;
+  padding: 0 18px;
+}
+.accordion-item.open .accordion-body {
+  max-height: 600px; padding: 0 18px 16px;
+}
+.step-text { font-size: 13.5px; line-height: 1.75; color: var(--text); }
+.step-text strong { font-weight: 600; color: var(--dark-brown); }
+.step-text em { font-style: italic; color: var(--text-muted); }
+.step-tag {
+  font-size: 11px; color: var(--sage-dark); font-weight: 500;
+  margin-top: 10px; letter-spacing: .04em;
+}
+
+/* Contact */
+.contact-card {
+  background: linear-gradient(135deg, #3A2210 0%, #5C3218 50%, #3A2210 100%);
+  border-radius: var(--radius); padding: 32px 28px;
+  text-align: center; color: var(--white);
+  border: 1px solid rgba(196,134,58,.25);
+  position: relative; overflow: hidden;
+}
+.contact-card::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at top, rgba(196,134,58,.18) 0%, transparent 70%);
+  pointer-events: none;
+}
+.contact-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px; color: var(--white); margin-bottom: 6px; position: relative;
+}
+.contact-card p { font-size: 13px; color: rgba(255,253,249,.75); margin-bottom: 20px; position: relative; }
+.contact-links { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; position: relative; }
+.contact-link {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: rgba(237,209,122,.12);
+  border: 1px solid rgba(237,209,122,.30);
+  border-radius: 50px; padding: 10px 20px;
+  font-size: 13px; color: var(--butter); font-weight: 500;
+  transition: background .2s, border-color .2s;
+}
+.contact-link:hover { background: rgba(237,209,122,.22); border-color: rgba(237,209,122,.5); }
+.contact-name-script {
+  font-family: 'Great Vibes', cursive;
+  font-size: 38px; color: var(--butter); margin-bottom: 4px;
+  position: relative;
+  text-shadow: 0 2px 16px rgba(196,134,58,.4);
+}
+
+/* Share bar */
+.share-bar {
+  background: var(--cream-dark); border-radius: var(--radius);
+  border: 1px solid var(--border); padding: 14px 18px;
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 24px; flex-wrap: wrap;
+}
+.share-bar input {
+  flex: 1; min-width: 160px; background: var(--white);
+  font-size: 12px; padding: 8px 12px;
+}
+.share-bar-label { font-size: 12px; font-weight: 500; color: var(--text-muted); white-space: nowrap; }
+
+/* ============================================================
+   LOADING / SPINNER
+   ============================================================ */
+.spinner {
+  width: 36px; height: 36px; border-radius: 50%;
+  border: 3px solid var(--border); border-top-color: var(--sage);
+  animation: spin .7s linear infinite;
+  margin: 60px auto;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.loading-overlay {
+  position: fixed; inset: 0; background: rgba(250,246,240,.8);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 500; backdrop-filter: blur(3px);
+}
+
+/* ============================================================
+   MODAL
+   ============================================================ */
+.modal-overlay {
+  position: fixed; inset: 0; background: rgba(60,36,21,.45);
+  z-index: 800; display: flex; align-items: center; justify-content: center;
+  padding: 20px; backdrop-filter: blur(2px);
+}
+.modal-box {
+  background: var(--white); border-radius: var(--radius);
+  padding: 32px; max-width: 440px; width: 100%;
+  box-shadow: 0 8px 40px rgba(60,36,21,.25);
+}
+.modal-box h3 { font-size: 22px; margin-bottom: 10px; }
+.modal-box p { font-size: 14px; color: var(--text-muted); margin-bottom: 24px; }
+.modal-actions { display: flex; gap: 10px; justify-content: flex-end; }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media(max-width:480px){
+  .top-nav { padding: 0 16px; }
+  .main-content { padding: 20px 16px; }
+  .card-hero-img-wrap { height: 200px; }
+  .card-hero-greeting { font-size: 21px; }
+  .card-hero-text { padding: 20px 18px 22px; }
+  .nav-user { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     LOGIN OVERLAY
+     ============================================================ -->
+<div id="loginOverlay">
+  <div class="login-box">
+    <span class="login-sprig">🌿</span>
+    <div class="login-logo">Radiant Beauty</div>
+    <div class="login-tagline">by Elissa Riley</div>
+    <div class="login-card" id="loginFormCard">
+      <h2>Welcome back 🌸</h2>
+      <p>Enter your email and we'll send you a one-click sign-in link — no password needed!</p>
+      <div class="login-field">
+        <label for="loginEmail">Your Email</label>
+        <input type="email" id="loginEmail" placeholder="your@email.com" autocomplete="email"/>
+      </div>
+      <div id="loginError" class="login-error hidden"></div>
+      <button class="login-btn" id="loginBtn">Send Magic Link ✨</button>
+    </div>
+    <div class="login-card hidden" id="loginSentCard">
+      <div class="login-sent">
+        <div class="sent-icon">📬</div>
+        <h3>Check your inbox!</h3>
+        <p>We sent a sign-in link to <strong id="sentEmailDisplay"></strong>.<br/>Tap the link in your email to open your dashboard instantly.</p>
+        <button class="login-resend" onclick="showLoginForm()">Use a different email</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LOADING OVERLAY -->
+<div class="loading-overlay hidden" id="loadingOverlay">
+  <div class="spinner"></div>
+</div>
+
+<!-- DELETE CONFIRM MODAL -->
+<div class="modal-overlay hidden" id="deleteModal">
+  <div class="modal-box">
+    <h3>Delete this card?</h3>
+    <p>This will permanently remove the customer card. The shareable link will stop working.</p>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" onclick="closeDeleteModal()">Cancel</button>
+      <button class="btn btn-danger" id="confirmDeleteBtn">Yes, delete</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- ============================================================
+     APP SHELL
+     ============================================================ -->
+<div id="app" class="hidden">
+  <!-- NAV -->
+  <nav class="top-nav">
+    <div class="nav-brand">
+      <span class="nav-brand-script">Radiant Beauty</span>
+      <span class="nav-brand-sub">· Elissa Riley</span>
+    </div>
+    <div class="nav-actions">
+      <span class="nav-user" id="navUserEmail"></span>
+      <button class="nav-btn nav-btn-primary" onclick="showView('builder')">+ New Card</button>
+      <button class="nav-btn nav-btn-ghost" onclick="signOut()">Sign out</button>
+    </div>
+  </nav>
+
+  <!-- MAIN -->
+  <main class="main-content">
+
+    <!-- ── DASHBOARD ── -->
+    <section id="viewDashboard">
+      <div class="dash-header">
+        <div>
+          <h1>My Customers</h1>
+          <p id="dashCount">Loading…</p>
+        </div>
+        <button class="btn btn-primary" onclick="showView('builder')">✦ New Card</button>
+      </div>
+      <div class="search-bar">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Search by name…" oninput="filterCards()"/>
+      </div>
+      <div class="customer-grid" id="customerGrid"></div>
+    </section>
+
+    <!-- ── BUILDER ── -->
+    <section id="viewBuilder" class="hidden">
+      <div class="builder-wrap">
+        <h1 id="builderHeadline">New Customer Card</h1>
+        <p>Fill in the details below and add products by their shortcodes.</p>
+
+        <div class="form-section">
+          <h3>👤 Customer Info</h3>
+          <div class="form-row">
+            <label for="custName">Customer First Name</label>
+            <input type="text" id="custName" placeholder="e.g. Sarah"/>
+          </div>
+          <div class="form-row">
+            <label for="custNotes">Notes (private — won't appear on card)</label>
+            <textarea id="custNotes" placeholder="e.g. Fine hair, sensitive scalp, ordered starter kit"></textarea>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h3>🧴 Products</h3>
+          <div class="form-row">
+            <label for="shortcodeInput">Add product shortcodes (press Enter or comma to add)</label>
+            <input type="text" id="shortcodeInput" placeholder="e.g. oil, ir-s, ir-c, rjb"
+              onkeydown="handleShortcodeKey(event)" oninput="liveShortcodeParse()"/>
+            <div class="shortcode-hints">
+              <strong>Hair:</strong> oil scrub ir-s renew-s vol-s moisturiz-s repair-s balancing-s smoothing-s bb-s dry-sham
+              ir-c renew-c vol-c moisturiz-c repair-c balancing-c blowout-c smoothing-c
+              rjb ir-ser renew-ser smoothing-ser leave-in hydrat-leave-in vol-foam curl-foam
+              hairspray textur-spray heat-protect hair-mask repair-mask color-mask intense-mask
+              scalp-serum scalp-tonic pre-shampoo<br/>
+              <strong>Skin:</strong> be-balanced-cleanser be-gentle-cleanser be-bright-cleanser eye-serum rewind-nectar
+              hydration-booster berry-scrub radiant-day-cream radiant-night-cream calm-serum vitamin-c-serum
+              retinol-serum tighten-eye recovery-mask glow-mask <br/>
+              <strong>Body:</strong> body-wash body-polish body-serum hand-cream<br/>
+              <strong>Makeup:</strong> bb-cream mascara brow-gel liquid-eyeshadow<br/>
+              <strong>Supplement:</strong> monat-ir
+            </div>
+          </div>
+          <div class="product-chips" id="productChips"></div>
+          <div class="unrecognized-list" id="unrecognizedList"></div>
+        </div>
+
+        <div class="builder-actions">
+          <button class="btn btn-primary" onclick="saveCard()">💾 Save Card</button>
+          <button class="btn btn-secondary" onclick="previewCard()">👁 Preview</button>
+          <button class="btn btn-outline" onclick="showView('dashboard')">← Back</button>
+        </div>
+        <input type="hidden" id="editingCardId"/>
+      </div>
+    </section>
+
+    <!-- ── CARD VIEW ── -->
+    <section id="viewCard" class="hidden">
+      <div id="cardContent"></div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+/* ============================================================
+   SUPABASE INIT
+   ============================================================ */
+const SUPABASE_URL = 'https://xammubanlbqlqdrwjbxc.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_YuodxMCSXyWE7682hItm6A_ZVb5AcCX';
+const { createClient } = supabase;
+const sb = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+/* ============================================================
+   PRODUCT DATABASE — 89 MONAT PRODUCTS
+   ============================================================ */
+const PRODUCTS = {
+  /* ── PRE-WASH / SCALP ── */
+  'oil': {
+    emoji:'🌿', name:'Rejuveniqe Oil Intensive', role:'The Foundation',
+    category:'hair', routineOrder: 0,
+    desc:'This multi-use, signature MONAT oil is packed with 13+ plant and essential oils. Use it as a pre-wash treatment, scalp serum, or finishing serum.',
+    step:`<strong>Apply 1–3 drops</strong> to fingertips and work into your scalp before shampooing — or add a drop to your palms and smooth through dry ends for shine. <strong>Quick Tip:</strong> A little goes a long way! Start with 1 drop. ✦ Rejuveniqe Oil`
+  },
+  'scrub': {
+    emoji:'🧂', name:'Active Enzyme Exfoliating Scalp Scrub', role:'The Reset',
+    category:'hair', routineOrder: 1,
+    desc:'A weekly scalp detox that clears away buildup, dead skin, and excess oil using sea salt + papaya enzymes. Think of it as a facial for your scalp.',
+    step:`<strong>Once a week, massage</strong> the scrub into your wet scalp before shampooing. Leave on 2–3 minutes, then rinse. <strong>Quick Tip:</strong> Follow with your shampoo — no need for extra scalp prep. ✦ Exfoliating Scalp Scrub`
+  },
+  'pre-shampoo': {
+    emoji:'🫙', name:'Revive & Restore Pre-Shampoo Treatment', role:'The Prep',
+    category:'hair', routineOrder: 2,
+    desc:'A nourishing butter-based mask applied before shampooing to reduce breakage and add moisture before any stripping occurs.',
+    step:`<strong>Apply generously</strong> to dry hair from mid-lengths to ends. Leave on 10–20 min, then shampoo as usual. <strong>Quick Tip:</strong> Use on color-treated or extra-dry hair for maximum repair. ✦ Pre-Shampoo Treatment`
+  },
+  'scalp-tonic': {
+    emoji:'💧', name:'Rebalancing Scalp Tonic', role:'The Balancer',
+    category:'hair', routineOrder: 3,
+    desc:'A spray tonic that rebalances scalp oil production — perfect for oily roots or an itchy, flaky scalp.',
+    step:`<strong>Spray directly onto your scalp</strong> on dry hair between washes. Massage in gently — no rinsing needed. <strong>Quick Tip:</strong> Use 2–3x per week for best results. ✦ Rebalancing Scalp Tonic`
+  },
+  /* ── SHAMPOOS ── */
+  'ir-s': {
+    emoji:'🌿', name:'Intensive Repair Shampoo', role:'The Workhorse',
+    category:'hair', routineOrder: 10,
+    desc:'A salon-quality cleansing shampoo that rebuilds weakened hair from the inside out. Great for damaged, color-treated, or over-processed hair.',
+    step:`<strong>Lather, lather, lather.</strong> Apply a generous amount, work into a rich lather, and massage your scalp for 60 seconds. Rinse, then repeat if needed. <em>Best for fine to medium hair.</em> <strong>Coarse hair:</strong> double up and really work it in. <strong>Quick Tip:</strong> Clean scalp = healthy hair growth. Don't rush this step! ✦ IR Clinical Shampoo`
+  },
+  'renew-s': {
+    emoji:'🍃', name:'Renewal Shampoo', role:'The Refresh',
+    category:'hair', routineOrder: 10,
+    desc:'A gentle daily shampoo that refreshes the scalp and cleanses thoroughly without stripping moisture. Perfect for everyday use.',
+    step:`<strong>Apply, lather, rinse</strong> — clean is the goal here. Massage your scalp thoroughly for 60 seconds. <em>Great for daily washers.</em> <strong>Quick Tip:</strong> Pair with Renewal Conditioner for the best results. ✦ Renewal Shampoo`
+  },
+  'vol-s': {
+    emoji:'🎈', name:'Volumizing Shampoo', role:'The Lift',
+    category:'hair', routineOrder: 10,
+    desc:'A lightweight volumizing shampoo that cleanses and lifts fine, flat hair without weighing it down.',
+    step:`<strong>Apply, lather, and massage</strong> into your scalp and roots. Focus on the roots — that's where volume starts! <em>Best for fine or limp hair.</em> <strong>Quick Tip:</strong> Flip your head upside down while rinsing to boost root lift. ✦ Volumizing Shampoo`
+  },
+  'moisturiz-s': {
+    emoji:'💦', name:'Moisturizing Shampoo', role:'The Hydrator',
+    category:'hair', routineOrder: 10,
+    desc:'A rich, creamy shampoo that deeply hydrates dry, thirsty hair while gently cleansing.',
+    step:`<strong>Apply generously, lather and massage</strong> in circular motions. Let it sit 30 seconds before rinsing. <em>Ideal for dry or thick hair.</em> <strong>Quick Tip:</strong> If your hair is very dry, double shampoo. ✦ Moisturizing Shampoo`
+  },
+  'repair-s': {
+    emoji:'🔧', name:'Repair & Release Shampoo', role:'The Rebuilder',
+    category:'hair', routineOrder: 10,
+    desc:'Targets split ends and breakage while cleansing. Great for hair that has been heat-styled or chemically treated.',
+    step:`<strong>Massage into your scalp and work down to ends.</strong> Rinse thoroughly. <strong>Quick Tip:</strong> Alternate with a hydrating shampoo for a balanced routine. ✦ Repair & Release Shampoo`
+  },
+  'balancing-s': {
+    emoji:'⚖️', name:'Balancing Shampoo', role:'The Reset',
+    category:'hair', routineOrder: 10,
+    desc:'Controls oil production at the roots while hydrating dry ends. The holy grail for combination scalp types.',
+    step:`<strong>Apply to roots first</strong> and work down to ends. Lather and rinse thoroughly. <em>Perfect for oily roots with dry ends.</em> ✦ Balancing Shampoo`
+  },
+  'smoothing-s': {
+    emoji:'🏄', name:'Smoothing Shampoo', role:'The Frizz Fighter',
+    category:'hair', routineOrder: 10,
+    desc:'Calms frizz and smooths the cuticle from the first wash. Best for curly, coarse, or frizz-prone hair.',
+    step:`<strong>Massage into scalp and coat all strands.</strong> Let sit 60 seconds before rinsing. <em>Best for curly or coarse hair.</em> <strong>Quick Tip:</strong> Cool water rinse at the end = extra smoothness. ✦ Smoothing Shampoo`
+  },
+  'bb-s': {
+    emoji:'👶', name:'MONAT Junior Shampoo', role:'The Gentle One',
+    category:'hair', routineOrder: 10,
+    desc:'A tear-free, gentle formula safe for the whole family — kids and sensitive scalps love it.',
+    step:`<strong>Apply a small amount, lather gently</strong> and rinse. Safe for daily use. ✦ MONAT Junior Shampoo`
+  },
+  'dry-sham': {
+    emoji:'💨', name:'Dry Shampoo', role:'The In-Between Saver',
+    category:'hair', routineOrder: 11,
+    desc:'Instant root refresh that absorbs oil and adds volume without water. Perfect for extending your wash day.',
+    step:`<strong>Hold 6–8 inches from your roots</strong> and spray in short bursts. Wait 30 seconds, then <strong>massage into roots</strong> and brush or finger-comb through. <em>Use on days 2, 3, or beyond.</em> <strong>Quick Tip:</strong> Spray the night before for zero white residue in the morning. ✦ Dry Shampoo`
+  },
+  /* ── CONDITIONERS ── */
+  'ir-c': {
+    emoji:'🌊', name:'Intensive Repair Conditioner', role:'The Repair Partner',
+    category:'hair', routineOrder: 20,
+    desc:'The perfect follow-up to the IR Shampoo. Seals the cuticle, adds moisture, and reduces breakage while detangling.',
+    step:`<strong>Apply from mid-lengths to ends</strong> — never the scalp. Leave on 2–3 minutes, then rinse with <strong>cool water</strong> (cool water seals the cuticle and adds mega shine!). <strong>Coarse hair:</strong> Pile hair on top of your head and let it sit 5 min. <em>Fine/thin hair:</em> Just 1–2 minutes is plenty. <strong>Quick Tip:</strong> Pair this with a wide-tooth comb for effortless detangling. ✦ IR Clinical Conditioner`
+  },
+  'renew-c': {
+    emoji:'🍃', name:'Renewal Conditioner', role:'The Daily Softener',
+    category:'hair', routineOrder: 20,
+    desc:'Lightweight daily conditioning that softens and smooths without weighing hair down.',
+    step:`<strong>Apply mid-lengths to ends,</strong> leave 2 minutes, rinse. <em>Great for daily use.</em> ✦ Renewal Conditioner`
+  },
+  'vol-c': {
+    emoji:'🎈', name:'Volumizing Conditioner', role:'The Weightless Nourisher',
+    category:'hair', routineOrder: 20,
+    desc:'Conditions and nourishes fine hair without any heaviness or limpness.',
+    step:`<strong>Apply sparingly to ends only.</strong> Leave 1–2 minutes and rinse. <em>Less is more for fine hair!</em> ✦ Volumizing Conditioner`
+  },
+  'moisturiz-c': {
+    emoji:'💦', name:'Moisturizing Conditioner', role:'The Deep Hydrator',
+    category:'hair', routineOrder: 20,
+    desc:'Intensely hydrating conditioner for dry, coarse, or color-treated hair that craves moisture.',
+    step:`<strong>Coat from ears to ends generously.</strong> Leave 3–5 minutes and rinse. <strong>Quick Tip:</strong> Use a warm towel over your head to boost penetration! ✦ Moisturizing Conditioner`
+  },
+  'repair-c': {
+    emoji:'🔧', name:'Repair & Release Conditioner', role:'The Bond Builder',
+    category:'hair', routineOrder: 20,
+    desc:'Targets structural damage and bonds to repair hair from the inside out.',
+    step:`<strong>Apply generously mid-length to ends,</strong> leave 3–5 minutes, rinse. ✦ Repair & Release Conditioner`
+  },
+  'balancing-c': {
+    emoji:'⚖️', name:'Balancing Conditioner', role:'The Smart Conditioner',
+    category:'hair', routineOrder: 20,
+    desc:'Lightweight enough for the roots, nourishing enough for the ends.',
+    step:`<strong>Apply to ends,</strong> or if scalp is dry, can apply sparingly to roots too. Rinse after 2 min. ✦ Balancing Conditioner`
+  },
+  'blowout-c': {
+    emoji:'💅', name:'Blow Out Wash Conditioner', role:'The Salon Blowout',
+    category:'hair', routineOrder: 20,
+    desc:'A conditioning treatment that prepares your hair for a flawless blowout with reduced frizz and increased shine.',
+    step:`<strong>Apply to towel-dried hair,</strong> leave 3–5 minutes, then blow dry as usual. <strong>Quick Tip:</strong> Pair with a round brush for that bouncy salon finish. ✦ Blow Out Wash Conditioner`
+  },
+  'smoothing-c': {
+    emoji:'🏄', name:'Smoothing Conditioner', role:'The Frizz Tamer',
+    category:'hair', routineOrder: 20,
+    desc:'Deeply smooths the cuticle and tames unruly frizz for silky, manageable hair.',
+    step:`<strong>Apply mid-length to ends,</strong> leave 3–5 minutes, rinse cool. ✦ Smoothing Conditioner`
+  },
+  /* ── MASQUES / DEEP TREATMENTS ── */
+  'hair-mask': {
+    emoji:'🫧', name:'Revive & Restore Masque', role:'The Weekly Treat',
+    category:'hair', routineOrder: 22,
+    desc:'A rich weekly conditioning masque that restores softness, shine, and bounce.',
+    step:`<strong>Once a week, swap your conditioner</strong> for this masque. Apply to clean, towel-dried hair, pile up on top of your head, cover with a shower cap and leave 10–15 min. Rinse. <strong>Quick Tip:</strong> Your hair will feel like liquid silk — you're welcome. ✦ Revive & Restore Masque`
+  },
+  'repair-mask': {
+    emoji:'🔧', name:'Repair & Release Masque', role:'The SOS Treatment',
+    category:'hair', routineOrder: 22,
+    desc:'Intensive repair masque for damaged, over-processed, or extremely dry hair.',
+    step:`<strong>Apply to clean, damp hair</strong> from root to tip. Cover with a shower cap, leave 15–20 min, rinse. Use weekly or whenever hair feels stressed. ✦ Repair & Release Masque`
+  },
+  'color-mask': {
+    emoji:'🎨', name:'Color Locking Masque', role:'The Color Saver',
+    category:'hair', routineOrder: 22,
+    desc:'Seals color pigment in and prevents fading while delivering a mega moisture boost.',
+    step:`<strong>Replace conditioner with this masque</strong> 1–2x per week. Leave on 5–10 min, rinse cool. <em>Essential for colored hair!</em> ✦ Color Locking Masque`
+  },
+  'intense-mask': {
+    emoji:'💎', name:'Intense Repair Treatment', role:'The Deep Dive',
+    category:'hair', routineOrder: 22,
+    desc:'An ultra-concentrated protein and moisture treatment for very damaged or fragile hair.',
+    step:`<strong>Use every 2 weeks</strong> in place of conditioner. Apply to clean hair, cover with a warm towel, leave 20 min, rinse thoroughly. ✦ Intense Repair Treatment`
+  },
+  /* ── SERUMS ── */
+  'ir-ser': {
+    emoji:'✨', name:'IR Clinical Serum', role:'The Secret Weapon',
+    category:'hair', routineOrder: 30,
+    desc:'A concentrated leave-in serum that targets damage at the root. Apply to damp hair for maximum absorption.',
+    step:`<strong>Pump 1–2 times into your palm</strong> and smooth through damp hair before styling. <em>Fine hair: 1 pump. Thick or long hair: 2 pumps.</em> <strong>Quick Tip:</strong> Focus on mid-lengths and ends where damage shows most. ✦ IR Clinical Serum`
+  },
+  'renew-ser': {
+    emoji:'🌟', name:'Renewal Serum', role:'The Daily Perfector',
+    category:'hair', routineOrder: 30,
+    desc:'A lightweight daily serum that smooths, shines, and protects against environmental damage.',
+    step:`<strong>Apply 1 pump</strong> to damp or dry hair, focusing on ends. Style as usual. ✦ Renewal Serum`
+  },
+  'smoothing-ser': {
+    emoji:'🏄', name:'Smoothing Serum', role:'The Frizz Buster',
+    category:'hair', routineOrder: 30,
+    desc:'Tames frizz and flyaways instantly. Use on damp hair before styling or dry hair as a finishing serum.',
+    step:`<strong>Smooth 1–2 pumps through damp hair</strong> before blow drying, or <strong>apply a pea-size amount</strong> to dry hair for touchups. ✦ Smoothing Serum`
+  },
+  'scalp-serum': {
+    emoji:'🌱', name:'Advanced Hair & Scalp Serum', role:'The Growth Booster',
+    category:'hair', routineOrder: 5,
+    desc:'A targeted scalp serum with biotin, caffeine, and plant actives to stimulate follicles and support healthy hair growth.',
+    step:`<strong>Apply directly to scalp</strong> in sections on dry or damp hair. Massage in gently — <strong>do not rinse.</strong> Use morning or night. <strong>Consistency is everything!</strong> Daily use = best results. ✦ Advanced Hair & Scalp Serum`
+  },
+  /* ── LEAVE-INS ── */
+  'leave-in': {
+    emoji:'🌸', name:'Leave-In Conditioner', role:'The Everyday Detangler',
+    category:'hair', routineOrder: 31,
+    desc:'A spray leave-in that detangles, softens, and protects all hair types from daily styling and heat damage.',
+    step:`<strong>Spray generously through damp hair</strong> after your shower — don't rinse out. Comb through, then style. <strong>Quick Tip:</strong> This doubles as a detangler on dry hair too. ✦ Leave-In Conditioner`
+  },
+  'hydrat-leave-in': {
+    emoji:'💦', name:'Hydrating Leave-In Treatment', role:'The Moisture Lock',
+    category:'hair', routineOrder: 31,
+    desc:'A richer leave-in treatment for dry, coarse, or curly hair that needs serious hydration between washes.',
+    step:`<strong>Apply a coin-size amount</strong> to towel-dried hair, focusing on mid-lengths to ends. Style as usual. <em>Curly hair: scrunch in for definition.</em> ✦ Hydrating Leave-In Treatment`
+  },
+  /* ── STYLING ── */
+  'vol-foam': {
+    emoji:'🫧', name:'Volumizing Foam', role:'The Volume Booster',
+    category:'hair', routineOrder: 40,
+    desc:'A lightweight foam that builds body and volume at the roots without crunch or stickiness.',
+    step:`<strong>Pump a golf-ball sized amount</strong> into your palm and work through damp roots. Blow dry with a round brush, diffuse, or air dry. <strong>Quick Tip:</strong> More foam ≠ more volume. One pump is the sweet spot for fine hair! ✦ Volumizing Foam`
+  },
+  'curl-foam': {
+    emoji:'🌀', name:'Curl Defining Foam', role:'The Curl Setter',
+    category:'hair', routineOrder: 40,
+    desc:'Enhances and defines natural curl and wave patterns for bouncy, frizz-free curls.',
+    step:`<strong>Scrunch generously through damp hair</strong> from ends to roots. Diffuse or air dry. <strong>Quick Tip:</strong> Don't touch your curls until they're completely dry — trust the process! ✦ Curl Defining Foam`
+  },
+  'hairspray': {
+    emoji:'💫', name:'Flexible Hold Hairspray', role:'The Finisher',
+    category:'hair', routineOrder: 50,
+    desc:'A finishing spray that locks in your style with flexible hold and zero crunch.',
+    step:`<strong>Hold 10–12 inches away</strong> and mist over your finished style. <strong>Quick Tip:</strong> For extra volume, flip your head upside down and spray the roots. ✦ Flexible Hold Hairspray`
+  },
+  'textur-spray': {
+    emoji:'🌬️', name:'Texture Spray', role:'The Effortless Texture',
+    category:'hair', routineOrder: 50,
+    desc:'Adds beach-wave texture and lived-in volume. Perfect for second-day hair or that "I woke up like this" look.',
+    step:`<strong>Spray through dry or damp hair</strong> and scrunch or tousle. Layer over styling cream for added hold. ✦ Texture Spray`
+  },
+  'heat-protect': {
+    emoji:'🔥', name:'Heat Protectant Spray', role:'The Shield',
+    category:'hair', routineOrder: 35,
+    desc:'A must-have before any heat styling. Protects up to 450°F while smoothing the cuticle.',
+    step:`<strong>Spray evenly through damp hair</strong> before blow-drying, flat-ironing, or curling. <strong>Never skip this step!</strong> Heat damage is cumulative — this is your insurance policy. ✦ Heat Protectant Spray`
+  },
+  /* ── REJUVABEADS ── */
+  'rjb': {
+    emoji:'💎', name:'Rejuvabeads', role:'The Split End Miracle',
+    category:'hair', routineOrder: 51,
+    desc:'Split ends don\'t stand a chance. These micro-beads literally fuse split ends back together and protect against future breakage.',
+    step:`<strong>Add 1–2 drops to your palm</strong> and smooth through the very ends of dry hair. <strong>Do not rinse.</strong> <em>Use on dry hair only — this is a finishing step.</em> <strong>Quick Tip:</strong> Works on wet AND dry hair to detangle but it's most effective on dry ends post-styling. ✦ Rejuvabeads`
+  },
+  /* ── SKINCARE ── */
+  'be-balanced-cleanser': {
+    emoji:'🫧', name:'BE. Balanced Cleanser', role:'The Daily Clean',
+    category:'skin', routineOrder: 100,
+    desc:'A gentle gel cleanser that removes makeup and impurities without stripping your skin\'s natural moisture barrier.',
+    step:`<strong>Wet face, pump 1–2 times</strong> and massage in gentle circles for 30 seconds. Rinse with lukewarm water. <em>Morning and night.</em> ✦ BE. Balanced Cleanser`
+  },
+  'be-gentle-cleanser': {
+    emoji:'🌷', name:'BE. Gentle Cleanser', role:'The Sensitive Skin Savior',
+    category:'skin', routineOrder: 100,
+    desc:'Ultra-gentle milk cleanser for sensitive, reactive, or dry skin types. Zero irritation.',
+    step:`<strong>Massage a small amount</strong> into dry skin, add water to emulsify, and rinse. <em>Great for sensitive or dry skin.</em> ✦ BE. Gentle Cleanser`
+  },
+  'be-bright-cleanser': {
+    emoji:'☀️', name:'BE. Bright Cleanser', role:'The Radiance Starter',
+    category:'skin', routineOrder: 100,
+    desc:'A brightening cleanser with Vitamin C and fruit enzymes that gently exfoliates for a glow right out of the gate.',
+    step:`<strong>Apply to damp skin,</strong> massage 30 seconds, rinse. <em>Best for dull skin or uneven tone.</em> <strong>Quick Tip:</strong> Follow with the Rewind Nectar for a full brightening routine. ✦ BE. Bright Cleanser`
+  },
+  'berry-scrub': {
+    emoji:'🫐', name:'Renew YOU Foaming Sugar Scrub', role:'The Glow Getter',
+    category:'skin', routineOrder: 101,
+    desc:'A gentle foaming sugar scrub with antioxidant-rich berries. Sloughs away dead skin and reveals baby-soft, glowing skin.',
+    step:`<strong>Use 2–3x per week</strong> on damp skin. Massage gently in circles, then rinse. <em>Do not use on active breakouts.</em> <strong>Quick Tip:</strong> Use after cleansing, before any serums. ✦ Renew YOU Sugar Scrub`
+  },
+  'eye-serum': {
+    emoji:'👁️', name:'Illuminate Eye Serum', role:'The Eye Brightener',
+    category:'skin', routineOrder: 103,
+    desc:'A targeted eye serum that brightens dark circles, reduces puffiness, and minimizes fine lines.',
+    step:`<strong>Use ring finger (lightest pressure!)</strong> to tap 2–3 dots of serum around the orbital bone morning and night. <strong>Never rub the eye area.</strong> ✦ Illuminate Eye Serum`
+  },
+  'rewind-nectar': {
+    emoji:'⏪', name:'Rewind Anti-Aging Facial Nectar', role:'The Age Rewinder',
+    category:'skin', routineOrder: 104,
+    desc:'A powerhouse anti-aging serum that targets wrinkles, loss of firmness, and uneven tone — all in one beautiful product.',
+    step:`<strong>Pump 1–2 drops</strong> onto fingertips and press gently into clean skin before moisturizer. <em>Use morning and night.</em> <strong>Consistency is everything!</strong> ✦ Rewind Anti-Aging Nectar`
+  },
+  'hydration-booster': {
+    emoji:'💧', name:'Hydration Booster', role:'The Moisture Magnet',
+    category:'skin', routineOrder: 105,
+    desc:'Hyaluronic acid-packed serum that floods skin with long-lasting hydration. Plumps and smooths instantly.',
+    step:`<strong>Apply to damp skin</strong> immediately after cleansing for maximum absorption. Layer under moisturizer. <strong>Quick Tip:</strong> Damp skin = better HA absorption = more glow! ✦ Hydration Booster`
+  },
+  'calm-serum': {
+    emoji:'🌿', name:'Soothe & Calm Serum', role:'The Redness Reducer',
+    category:'skin', routineOrder: 105,
+    desc:'Calms inflammation, redness, and irritation with a blend of botanical actives. Great for sensitive or rosacea-prone skin.',
+    step:`<strong>Press a pea-size amount</strong> onto clean skin using gentle patting motions. No rubbing. Layer under moisturizer. ✦ Soothe & Calm Serum`
+  },
+  'vitamin-c-serum': {
+    emoji:'🍊', name:'Brightening Vitamin C Serum', role:'The Glow Serum',
+    category:'skin', routineOrder: 105,
+    desc:'Brightens, evens skin tone, and fades dark spots with a stabilized Vitamin C complex.',
+    step:`<strong>Apply 2–3 drops</strong> to clean skin in the morning. Always follow with SPF! <em>Morning use only.</em> <strong>Quick Tip:</strong> Store in a cool, dark place to protect potency. ✦ Brightening Vitamin C Serum`
+  },
+  'retinol-serum': {
+    emoji:'🌙', name:'Retinol + Renewal Serum', role:'The Night Worker',
+    category:'skin', routineOrder: 106,
+    desc:'A gentle encapsulated retinol serum that resurfaces, firms, and renews skin overnight.',
+    step:`<strong>Use at night only.</strong> Apply a pea-size amount to clean, dry skin after serums. <em>Start 2–3x per week and build up.</em> <strong>Quick Tip:</strong> Always use SPF the next morning — retinol increases sun sensitivity. ✦ Retinol + Renewal Serum`
+  },
+  'radiant-day-cream': {
+    emoji:'☀️', name:'Radiant Day Moisturizer', role:'The Morning Glow',
+    category:'skin', routineOrder: 110,
+    desc:'A lightweight moisturizer with SPF that hydrates, plumps, and protects all day.',
+    step:`<strong>Apply a dime-size amount</strong> over your serum(s) every morning. Don't forget your neck! <strong>Quick Tip:</strong> This IS your SPF — no extra step needed. ✦ Radiant Day Moisturizer`
+  },
+  'radiant-night-cream': {
+    emoji:'🌙', name:'Radiant Night Cream', role:'The Overnight Repair',
+    category:'skin', routineOrder: 111,
+    desc:'A richer overnight moisturizer that repairs and regenerates skin while you sleep.',
+    step:`<strong>Apply a generous layer</strong> as your last step at night. Press gently into skin — don't rub. <strong>Quick Tip:</strong> Apply to slightly damp skin for extra hydration. ✦ Radiant Night Cream`
+  },
+  'tighten-eye': {
+    emoji:'✨', name:'Tighten & Smooth Eye Cream', role:'The Eye Perfector',
+    category:'skin', routineOrder: 112,
+    desc:'Firms, tightens, and hydrates the delicate eye area while reducing fine lines and puffiness.',
+    step:`<strong>Tap a tiny amount</strong> with your ring finger around the eye area morning and night. <strong>Less is more here!</strong> ✦ Tighten & Smooth Eye Cream`
+  },
+  'recovery-mask': {
+    emoji:'🛌', name:'Revive & Recovery Mask', role:'The SOS Facial',
+    category:'skin', routineOrder: 108,
+    desc:'An overnight sleeping mask that delivers intensive recovery while you sleep. Wake up glowing.',
+    step:`<strong>Apply a thick layer</strong> as your last step, 2–3 nights per week. Rinse off in the morning. <em>Skip moisturizer on these nights.</em> ✦ Revive & Recovery Mask`
+  },
+  'glow-mask': {
+    emoji:'🌟', name:'Radiant Glow Mask', role:'The Instant Glow',
+    category:'skin', routineOrder: 107,
+    desc:'A brightening kaolin clay mask that purifies pores and leaves skin with a lit-from-within glow.',
+    step:`<strong>Apply a thin, even layer</strong> to clean skin, avoid eye area. Leave 10–15 min until dry, rinse with warm water. <em>Use 1–2x per week.</em> ✦ Radiant Glow Mask`
+  },
+  /* ── BODY ── */
+  'body-wash': {
+    emoji:'🛁', name:'MONAT Body Wash', role:'The Nourishing Cleanse',
+    category:'body', routineOrder: 200,
+    desc:'A luxurious, moisturizing body wash that leaves skin soft, clean, and lightly scented.',
+    step:`<strong>Apply to a loofah or directly to skin</strong> in the shower. Lather and rinse. <strong>Quick Tip:</strong> Use circular motions to boost circulation! ✦ MONAT Body Wash`
+  },
+  'body-polish': {
+    emoji:'✨', name:'MONAT Body Polish', role:'The Smoothing Scrub',
+    category:'body', routineOrder: 201,
+    desc:'A sugar body scrub that gently exfoliates dry, rough skin and reveals silky-smooth skin underneath.',
+    step:`<strong>Massage onto damp skin</strong> in circles — elbows, knees, and heels love extra attention. Rinse well. <em>Use 2–3x per week.</em> ✦ MONAT Body Polish`
+  },
+  'body-serum': {
+    emoji:'💫', name:'MONAT Body Serum', role:'The Skin Transformer',
+    category:'body', routineOrder: 202,
+    desc:'A concentrated body serum that firms, tightens, and intensely hydrates skin.',
+    step:`<strong>Apply to clean, slightly damp skin</strong> and massage in until absorbed. <em>Great on legs, arms, and tummy.</em> ✦ MONAT Body Serum`
+  },
+  'hand-cream': {
+    emoji:'🤲', name:'MONAT Hand Cream', role:'The Hand Saver',
+    category:'body', routineOrder: 203,
+    desc:'A non-greasy hand cream that heals dry, cracked hands fast.',
+    step:`<strong>Apply liberally</strong> as often as needed, especially after washing hands. <strong>Quick Tip:</strong> Apply before bed and sleep in cotton gloves for an overnight treatment. ✦ MONAT Hand Cream`
+  },
+  /* ── MAKEUP ── */
+  'bb-cream': {
+    emoji:'💄', name:'MONAT BB Cream', role:'The Effortless Coverage',
+    category:'makeup', routineOrder: 300,
+    desc:'A lightweight BB cream that provides buildable coverage, SPF, and skincare benefits all in one.',
+    step:`<strong>Apply a pump to fingertips</strong> or a beauty sponge and blend outward from the center of your face. Build coverage where needed. ✦ MONAT BB Cream`
+  },
+  'mascara': {
+    emoji:'👁️', name:'MONAT Mascara', role:'The Lash Enhancer',
+    category:'makeup', routineOrder: 301,
+    desc:'A lengthening and volumizing mascara with conditioning peptides that strengthen lashes over time.',
+    step:`<strong>Wiggle the wand at the base of lashes</strong> and sweep upward. Apply 2–3 coats. <strong>Quick Tip:</strong> Curl lashes first for maximum lift! ✦ MONAT Mascara`
+  },
+  'brow-gel': {
+    emoji:'🖌️', name:'MONAT Brow Gel', role:'The Brow Tamer',
+    category:'makeup', routineOrder: 302,
+    desc:'A tinted brow gel that grooms, defines, and fills in brows for a natural, polished look.',
+    step:`<strong>Brush through brows</strong> in short, hair-like strokes from the inner corner outward. <strong>Quick Tip:</strong> Brush brows upward first for that fluffy, editorial look. ✦ MONAT Brow Gel`
+  },
+  'liquid-eyeshadow': {
+    emoji:'💫', name:'MONAT Liquid Eyeshadow', role:'The Eye Statement',
+    category:'makeup', routineOrder: 303,
+    desc:'A long-wear liquid eyeshadow with intense pigment and a foiled finish.',
+    step:`<strong>Apply with the wand applicator</strong> to your lid and blend with a finger or brush while still wet. Set with powder shadow if desired. ✦ MONAT Liquid Eyeshadow`
+  },
+  /* ── SUPPLEMENTS ── */
+  'monat-ir': {
+    emoji:'💊', name:'MONAT Well Being® — Inner Restore', role:'The Inside-Out Solution',
+    category:'supplement', routineOrder: 400,
+    desc:'A daily supplement with biotin, collagen, and adaptogens that support hair growth from the inside. What you do internally shows externally!',
+    step:`<strong>Take daily with food</strong> and plenty of water. <strong>Consistency is everything!</strong> Results are typically visible at 60–90 days of consistent use. <strong>Quick Tip:</strong> Pair with the scalp serum for the ultimate hair growth combo. ✦ Inner Restore Supplement`
+  }
+};
+
+/* ============================================================
+   APP STATE
+   ============================================================ */
+let currentUser = null;
+let allCustomers = [];
+let pendingDeleteId = null;
+let builderProducts = []; // array of shortcodes
+
+/* ============================================================
+   AUTH — MAGIC LINK
+   ============================================================ */
+function showLoginForm() {
+  document.getElementById('loginFormCard').classList.remove('hidden');
+  document.getElementById('loginSentCard').classList.add('hidden');
+  document.getElementById('loginEmail').value = '';
+  document.getElementById('loginError').classList.add('hidden');
+}
+
+document.getElementById('loginBtn').addEventListener('click', async () => {
+  const email = document.getElementById('loginEmail').value.trim();
+  const errEl = document.getElementById('loginError');
+  errEl.classList.add('hidden');
+  if (!email) { errEl.textContent = 'Please enter your email address.'; errEl.classList.remove('hidden'); return; }
+  showLoading(true);
+  const { error } = await sb.auth.signInWithOtp({
+    email,
+    options: { emailRedirectTo: window.location.origin + window.location.pathname }
+  });
+  showLoading(false);
+  if (error) { errEl.textContent = error.message; errEl.classList.remove('hidden'); return; }
+  document.getElementById('sentEmailDisplay').textContent = email;
+  document.getElementById('loginFormCard').classList.add('hidden');
+  document.getElementById('loginSentCard').classList.remove('hidden');
+});
+
+document.getElementById('loginEmail').addEventListener('keydown', e => {
+  if (e.key === 'Enter') document.getElementById('loginBtn').click();
+});
+
+async function signOut() {
+  await sb.auth.signOut();
+  currentUser = null;
+  document.getElementById('app').classList.add('hidden');
+  document.getElementById('loginOverlay').style.display = 'flex';
+  showLoginForm();
+}
+
+function onLogin(user) {
+  currentUser = user;
+  document.getElementById('loginOverlay').style.display = 'none';
+  document.getElementById('app').classList.remove('hidden');
+  document.getElementById('navUserEmail').textContent = user.email;
+  loadDashboard();
+  showView('dashboard');
+}
+
+/* ============================================================
+   INIT — check session on load
+   Public card check runs first so ?card= links never flash dashboard
+   ============================================================ */
+const PUBLIC_CARD_ID = new URLSearchParams(window.location.search).get('card');
+
+(async () => {
+  // If this is a public card link, load it immediately without auth
+  if (PUBLIC_CARD_ID) {
+    loadPublicCard(PUBLIC_CARD_ID);
+    // Still set up auth listener in case user is also logged in
+    // but don't redirect them away from the card
+    sb.auth.onAuthStateChange((_event, session) => {
+      if (session?.user && !currentUser) {
+        currentUser = session.user; // track silently, don't redirect
+      }
+    });
+    return;
+  }
+
+  const { data } = await sb.auth.getSession();
+  if (data.session?.user) {
+    onLogin(data.session.user);
+  }
+  sb.auth.onAuthStateChange((_event, session) => {
+    if (session?.user && !currentUser) {
+      onLogin(session.user);
+    } else if (!session && currentUser) {
+      signOut();
+    }
+  });
+})();
+
+/* ============================================================
+   VIEW ROUTER
+   ============================================================ */
+function showView(view) {
+  ['viewDashboard','viewBuilder','viewCard'].forEach(id =>
+    document.getElementById(id).classList.add('hidden')
+  );
+  document.getElementById('view' + view.charAt(0).toUpperCase() + view.slice(1)).classList.remove('hidden');
+  window.scrollTo(0, 0);
+}
+
+/* ============================================================
+   DASHBOARD
+   ============================================================ */
+async function loadDashboard() {
+  if (!currentUser) return;
+  showLoading(true);
+  const { data, error } = await sb.from('customers')
+    .select('*')
+    .eq('user_id', currentUser.id)
+    .order('created_at', { ascending: false });
+  showLoading(false);
+  if (error) { showToast('Error loading cards'); return; }
+  allCustomers = data || [];
+  renderCustomerGrid(allCustomers);
+}
+
+function renderCustomerGrid(customers) {
+  const grid = document.getElementById('customerGrid');
+  const count = document.getElementById('dashCount');
+  count.textContent = customers.length === 0
+    ? 'No cards yet — add your first customer!'
+    : `${customers.length} customer card${customers.length !== 1 ? 's' : ''}`;
+
+  if (customers.length === 0) {
+    grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1">
+      <div class="big-emoji">🌸</div>
+      <h3>No cards yet!</h3>
+      <p>Create your first customer card and share it with a new client.</p>
+      <button class="btn btn-primary" onclick="showView('builder')">✦ Create First Card</button>
+    </div>`;
+    return;
+  }
+  grid.innerHTML = customers.map(c => {
+    const products = Array.isArray(c.products_matched) ? c.products_matched : [];
+    const cats = [...new Set(products.map(p => PRODUCTS[p]?.category).filter(Boolean))];
+    const tags = cats.map(cat => {
+      const labels = { hair:'Hair', skin:'Skincare', body:'Body', makeup:'Makeup', supplement:'Supplement' };
+      return `<span class="tag tag-${cat.slice(0,4)}">${labels[cat]||cat}</span>`;
+    }).join('');
+    const date = new Date(c.created_at).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+    const url = `${window.location.origin}${window.location.pathname}?card=${c.id}`;
+    return `<div class="customer-card">
+      <div class="cc-name">${escHtml(c.name)}</div>
+      <div class="cc-meta">Added ${date} · ${products.length} product${products.length!==1?'s':''}</div>
+      <div class="cc-tags">${tags || '<span style="font-size:12px;color:var(--text-muted)">No products</span>'}</div>
+      <div class="cc-actions">
+        <button class="btn btn-primary btn-sm" onclick="viewCard('${c.id}')">View Card</button>
+        <button class="btn btn-secondary btn-sm" onclick="editCard('${c.id}')">Edit</button>
+        <button class="btn btn-secondary btn-sm" onclick="copyLink('${url}')">Copy Link</button>
+        <button class="btn btn-danger btn-sm" onclick="confirmDelete('${c.id}')">Delete</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function filterCards() {
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  const filtered = q ? allCustomers.filter(c => c.name.toLowerCase().includes(q)) : allCustomers;
+  renderCustomerGrid(filtered);
+}
+
+/* ============================================================
+   CARD BUILDER
+   ============================================================ */
+function openBuilder(customer = null) {
+  builderProducts = [];
+  document.getElementById('custName').value = customer ? customer.name : '';
+  document.getElementById('custNotes').value = customer ? (customer.notes || '') : '';
+  document.getElementById('editingCardId').value = customer ? customer.id : '';
+  document.getElementById('builderHeadline').textContent = customer ? 'Edit Customer Card' : 'New Customer Card';
+
+  if (customer && Array.isArray(customer.products_matched)) {
+    builderProducts = [...customer.products_matched];
+  }
+  renderChips();
+  showView('builder');
+}
+
+function editCard(id) {
+  const c = allCustomers.find(x => x.id === id);
+  if (c) openBuilder(c);
+}
+
+function handleShortcodeKey(e) {
+  if (e.key === 'Enter' || e.key === ',') {
+    e.preventDefault();
+    addShortcodesFromInput();
+  }
+}
+
+function addShortcodesFromInput() {
+  const input = document.getElementById('shortcodeInput');
+  const raw = input.value;
+  const codes = raw.split(/[\s,]+/).map(s => s.trim().toLowerCase()).filter(Boolean);
+  codes.forEach(code => {
+    if (PRODUCTS[code] && !builderProducts.includes(code)) {
+      builderProducts.push(code);
+    }
+  });
+  input.value = '';
+  renderChips();
+}
+
+function liveShortcodeParse() {
+  const input = document.getElementById('shortcodeInput');
+  const val = input.value;
+  if (val.endsWith(' ') || val.endsWith(',')) {
+    addShortcodesFromInput();
+  }
+  // show unrecognized
+  const raw = val.split(/[\s,]+/).map(s => s.trim().toLowerCase()).filter(Boolean);
+  const unrecog = raw.filter(c => c && !PRODUCTS[c]);
+  document.getElementById('unrecognizedList').textContent =
+    unrecog.length ? `Unrecognized: ${unrecog.join(', ')}` : '';
+}
+
+function removeProduct(code) {
+  builderProducts = builderProducts.filter(c => c !== code);
+  renderChips();
+}
+
+function renderChips() {
+  const container = document.getElementById('productChips');
+  container.innerHTML = builderProducts.map(code => {
+    const p = PRODUCTS[code];
+    if (!p) return '';
+    return `<span class="product-chip">${p.emoji} ${p.name}
+      <button class="chip-remove" onclick="removeProduct('${code}')" title="Remove">✕</button>
+    </span>`;
+  }).join('');
+}
+
+function previewCard() {
+  const name = sanitize(document.getElementById('custName').value.trim());
+  if (!name) { showToast('Enter a customer name first!'); return; }
+  const fakeCustomer = {
+    id: 'preview',
+    name,
+    products_matched: builderProducts,
+    notes: document.getElementById('custNotes').value
+  };
+  renderCardView(fakeCustomer, true);
+  showView('card');
+}
+
+async function saveCard() {
+  const name = sanitize(document.getElementById('custName').value.trim());
+  if (!name) { showToast('Please enter a customer name!'); return; }
+  if (!currentUser) { showToast('Not signed in!'); return; }
+
+  const notes = document.getElementById('custNotes').value.trim();
+  const editingId = document.getElementById('editingCardId').value;
+  const payload = {
+    user_id: currentUser.id,
+    name,
+    products_raw: builderProducts.join(', '),
+    products_matched: builderProducts,
+    notes
+  };
+
+  showLoading(true);
+  let result;
+  if (editingId) {
+    result = await sb.from('customers').update(payload).eq('id', editingId).eq('user_id', currentUser.id).select().single();
+  } else {
+    result = await sb.from('customers').insert(payload).select().single();
+  }
+  showLoading(false);
+
+  if (result.error) {
+    showToast('Error saving: ' + result.error.message);
+    return;
+  }
+
+  showToast(editingId ? 'Card updated! 🌸' : 'Card created! 🌸');
+  await loadDashboard();
+  viewCard(result.data.id);
+}
+
+/* ============================================================
+   CARD VIEW
+   ============================================================ */
+function viewCard(id) {
+  const c = allCustomers.find(x => x.id === id);
+  if (c) {
+    renderCardView(c, false);
+    showView('card');
+  }
+}
+
+async function loadPublicCard(id) {
+  showLoading(true);
+  const { data, error } = await sb.from('customers').select('*').eq('id', id).single();
+  showLoading(false);
+  if (error || !data) {
+    document.body.innerHTML = `<div style="text-align:center;padding:80px 20px;font-family:'Jost',sans-serif;">
+      <div style="font-size:48px;margin-bottom:16px">🌸</div>
+      <h2 style="font-family:'Cormorant Garamond',serif;font-size:28px;margin-bottom:8px">Card not found</h2>
+      <p style="color:#7A6050">This link may have expired or been removed.</p>
+    </div>`;
+    return;
+  }
+  // Hide nav / auth for public view, show just the card
+  document.getElementById('loginOverlay').style.display = 'none';
+  document.getElementById('app').classList.remove('hidden');
+  document.querySelector('.top-nav').style.display = 'none';
+  renderCardView(data, false, true);
+  showView('card');
+}
+
+function renderCardView(customer, isPreview = false, isPublic = false) {
+  const products = (Array.isArray(customer.products_matched) ? customer.products_matched : [])
+    .filter(code => PRODUCTS[code]);
+  const sorted = [...products].sort((a,b) =>
+    (PRODUCTS[a].routineOrder||999) - (PRODUCTS[b].routineOrder||999)
+  );
+
+  const categories = new Set(products.map(c => PRODUCTS[c].category));
+  const hasHair = categories.has('hair');
+  const hasSkin = categories.has('skin');
+  const hasBody = categories.has('body');
+  const hasMakeup = categories.has('makeup');
+  const hasSupp = categories.has('supplement');
+  const cardUrl = `${window.location.origin}${window.location.pathname}?card=${customer.id}`;
+
+  // Group products by category for display
+  const groupedProducts = (cat) => sorted.filter(c => PRODUCTS[c].category === cat);
+
+  let html = '';
+
+  // Share bar (not shown on public view)
+  if (!isPublic && customer.id !== 'preview') {
+    html += `<div class="share-bar">
+      <span class="share-bar-label">🔗 Shareable link:</span>
+      <input type="text" value="${cardUrl}" readonly onclick="this.select()"/>
+      <button class="btn btn-primary btn-sm" onclick="copyLink('${cardUrl}')">Copy</button>
+      <button class="btn btn-secondary btn-sm" onclick="showView('dashboard')">← Dashboard</button>
+    </div>`;
+  }
+  if (isPreview) {
+    html += `<div style="background:var(--butter-light);border:1px solid var(--butter);border-radius:var(--radius-sm);padding:10px 16px;margin-bottom:16px;font-size:13px;color:var(--dark-brown)">
+      👁 <strong>Preview mode</strong> — this is how your customer will see their card
+      <button class="btn btn-secondary btn-sm" style="margin-left:12px" onclick="showView('builder')">← Back to builder</button>
+    </div>`;
+  }
+
+  // Hero
+  html += `<div class="card-hero">
+    <div class="card-hero-img-wrap">
+      <img src="data:image/jpeg;base64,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" alt="Elissa Riley"/>
+      <div class="card-hero-badge"><span class="card-hero-badge-script">Radiant Beauty</span></div>
+    </div>
+    <div class="card-hero-text">
+      <div class="card-hero-subtitle">by Elissa Riley · MONAT Market Partner</div>
+      <div class="card-hero-divider"><span>✦</span></div>
+      <div class="card-hero-greeting">Hey <span>${escHtml(customer.name)}!</span> Your products are here 🥳</div>
+      <div class="card-hero-msg">I'm so excited for you to get started! I put together this personalized guide so you get the absolute most out of your new products. Save this link — I'll update it if anything ever changes! 🫶🏽</div>
+    </div>
+  </div>`;
+
+  // Shake banner (hair only)
+  if (hasHair) {
+    html += `<div class="shake-banner">
+      <span class="shake-icon">🧴</span>
+      <div class="shake-banner-text"><strong>Shake your bottles before EVERY use!</strong> MONAT products are made with natural, active ingredients that can separate. A good shake ensures you get the full formula every single time.</div>
+    </div>`;
+  }
+
+  // Products section — by category
+  if (hasHair) {
+    html += `<div class="section-title">🌿 Your Hair Products</div>`;
+    html += `<div class="products-grid">${groupedProducts('hair').map(productTileHTML).join('')}</div>`;
+  }
+  if (hasSkin) {
+    html += `<div class="section-title">✨ Your Skincare</div>`;
+    html += `<div class="products-grid">${groupedProducts('skin').map(productTileHTML).join('')}</div>`;
+  }
+  if (hasBody) {
+    html += `<div class="section-title">🛁 Your Body Care</div>`;
+    html += `<div class="products-grid">${groupedProducts('body').map(productTileHTML).join('')}</div>`;
+  }
+  if (hasMakeup) {
+    html += `<div class="section-title">💄 Your Makeup</div>`;
+    html += `<div class="products-grid">${groupedProducts('makeup').map(productTileHTML).join('')}</div>`;
+  }
+  if (hasSupp) {
+    html += `<div class="section-title">💊 Your Supplements</div>`;
+    html += `<div class="products-grid">${groupedProducts('supplement').map(productTileHTML).join('')}</div>`;
+  }
+
+  // Routine
+  if (sorted.length > 0) {
+    const routineLabel = hasHair && !hasSkin ? '🚿 Your Wash Day Routine'
+      : !hasHair && hasSkin ? '✨ Your Skincare Routine'
+      : '🌸 Your Daily Routine';
+    html += `<div class="section-title">${routineLabel}</div>`;
+    html += `<div class="routine-wrap" id="routineAccordion">`;
+    sorted.forEach((code, idx) => {
+      const p = PRODUCTS[code];
+      html += `<div class="accordion-item" id="acc-${idx}">
+        <div class="accordion-header" onclick="toggleAccordion(${idx})">
+          <div class="accordion-step-num">${idx+1}</div>
+          <div class="accordion-step-name">${p.name}</div>
+          <span class="accordion-chevron">⌄</span>
+        </div>
+        <div class="accordion-body">
+          <div class="step-text">${p.step}</div>
+          <div class="step-tag">✦ Step ${idx+1} of ${sorted.length}</div>
+        </div>
+      </div>`;
+    });
+    html += `</div>`;
+  }
+
+  // Contact
+  html += `<div class="contact-card">
+    <div class="contact-name-script">Elissa Riley</div>
+    <h3>Questions? I'm here for you!</h3>
+    <p>Don't hesitate to reach out — I love hearing from you and want to make sure you're obsessed with your results. 🫶🏽</p>
+    <div class="contact-links">
+      <a href="tel:9034156550" class="contact-link">📞 (903) 415-6550</a>
+      <a href="https://instagram.com/mrselissariley" target="_blank" rel="noopener" class="contact-link">📸 @mrselissariley</a>
+      <a href="https://tiktok.com/@mrselissariley" target="_blank" rel="noopener" class="contact-link">🎵 TikTok</a>
+    </div>
+  </div>`;
+
+  document.getElementById('cardContent').innerHTML = `<div class="card-view">${html}</div>`;
+
+  // Open first accordion by default
+  if (sorted.length > 0) {
+    setTimeout(() => toggleAccordion(0), 100);
+  }
+}
+
+function productTileHTML(code) {
+  const p = PRODUCTS[code];
+  return `<div class="product-tile">
+    <div class="pt-emoji">${p.emoji}</div>
+    <div class="pt-role">${p.role}</div>
+    <div class="pt-name">${p.name}</div>
+    <div class="pt-desc">${p.desc}</div>
+  </div>`;
+}
+
+function toggleAccordion(idx) {
+  const item = document.getElementById('acc-' + idx);
+  if (!item) return;
+  const isOpen = item.classList.contains('open');
+  item.classList.toggle('open', !isOpen);
+}
+
+/* ============================================================
+   DELETE
+   ============================================================ */
+function confirmDelete(id) {
+  pendingDeleteId = id;
+  document.getElementById('deleteModal').classList.remove('hidden');
+}
+
+function closeDeleteModal() {
+  pendingDeleteId = null;
+  document.getElementById('deleteModal').classList.add('hidden');
+}
+
+document.getElementById('confirmDeleteBtn').addEventListener('click', async () => {
+  if (!pendingDeleteId) return;
+  closeDeleteModal();
+  showLoading(true);
+  const { error } = await sb.from('customers').delete()
+    .eq('id', pendingDeleteId).eq('user_id', currentUser.id);
+  showLoading(false);
+  if (error) { showToast('Error deleting card'); return; }
+  showToast('Card deleted');
+  await loadDashboard();
+  showView('dashboard');
+});
+
+/* ============================================================
+   UTILITIES
+   ============================================================ */
+function copyLink(url) {
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(url).then(() => showToast('Link copied! 🔗'));
+  } else {
+    // Fallback for non-HTTPS (local dev)
+    const el = document.createElement('textarea');
+    el.value = url; el.style.position = 'fixed'; el.style.opacity = '0';
+    document.body.appendChild(el); el.select();
+    try { document.execCommand('copy'); showToast('Link copied! 🔗'); }
+    catch { showToast('Copy the link manually'); }
+    document.body.removeChild(el);
+  }
+}
+
+function showLoading(show) {
+  document.getElementById('loadingOverlay').classList.toggle('hidden', !show);
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+function escHtml(str) {
+  return String(str||'')
+    .replace(/&/g,'&amp;')
+    .replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;')
+    .replace(/'/g,'&#039;');
+}
+
+function sanitize(str) {
+  return String(str||'').replace(/[<>'"]/g,'').trim().slice(0,100);
+}
+</script>
+</body>
+</html>
